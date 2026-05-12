@@ -20,17 +20,8 @@ export function HistoryStrip({
 }: HistoryStripProps) {
   if (items.length === 0) {
     return (
-      <div className={cn('text-center py-8', className)}>
-        <div className="w-12 h-12 mx-auto rounded-xl bg-white/5 flex items-center justify-center mb-3">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-neutral-500">
-            <rect x="3" y="3" width="18" height="18" rx="2" />
-            <circle cx="8.5" cy="8.5" r="1.5" />
-            <path d="m21 15-5-5L5 21" />
-          </svg>
-        </div>
-        <p className="font-mono text-sm text-neutral-500">
-          Sin historial aun
-        </p>
+      <div className={cn('text-center py-6', className)}>
+        <p className="text-sm text-white/30 font-mono">Sin historial aun</p>
       </div>
     )
   }
@@ -38,93 +29,86 @@ export function HistoryStrip({
   return (
     <div
       className={cn(
-        'flex gap-3 p-3',
-        vertical ? 'flex-col' : 'flex-row overflow-x-auto',
+        'flex gap-4',
+        vertical ? 'flex-col' : 'flex-row overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-white/10',
         className
       )}
     >
-      {items.map((item, index) => (
-        <button
-          key={item.id}
-          onClick={() => onSelect(item)}
-          className={cn(
-            'group relative flex-shrink-0 rounded-xl overflow-hidden transition-all duration-300',
-            'hover:scale-105 hover:z-10',
-            'focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-black',
-            vertical ? 'w-full h-24 flex' : 'w-24 h-24',
-            selectedId === item.id 
-              ? 'ring-2 ring-emerald-500 shadow-lg shadow-emerald-500/20' 
-              : 'ring-1 ring-white/10 hover:ring-emerald-500/50',
-            'animate-scale-in'
-          )}
-          style={{ animationDelay: `${index * 0.05}s` }}
-          aria-label={`Ver analisis de ${item.result.category}`}
-        >
-          <img
-            src={item.imageUrl}
-            alt={`Limon analizado - ${item.result.category}`}
+      {items.map((item, index) => {
+        const isGood = item.result.category === 'Buena calidad'
+        
+        return (
+          <button
+            key={item.id}
+            onClick={() => onSelect(item)}
             className={cn(
-              'object-cover',
-              vertical ? 'w-24 h-full' : 'w-full h-full'
+              'group relative flex-shrink-0 rounded-xl overflow-hidden transition-all duration-300',
+              'hover:scale-[1.03] hover:z-10',
+              'focus:outline-none focus:ring-2 focus:ring-emerald-500',
+              vertical ? 'w-full flex h-20' : 'w-40 h-24',
+              selectedId === item.id
+                ? 'ring-2 ring-emerald-500 shadow-lg shadow-emerald-500/20'
+                : 'ring-1 ring-white/10 hover:ring-white/20',
+              'animate-scale-in'
             )}
-            crossOrigin="anonymous"
-          />
+            style={{ animationDelay: `${index * 0.05}s` }}
+          >
+            {/* Image */}
+            <div className={cn('relative', vertical ? 'w-20 h-full' : 'w-full h-full')}>
+              <img
+                src={item.imageUrl}
+                alt={`Analisis - ${item.result.category}`}
+                className="w-full h-full object-cover"
+                crossOrigin="anonymous"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            </div>
 
-          {/* Info overlay - only visible in vertical mode */}
-          {vertical && (
-            <div className="flex-1 p-3 flex flex-col justify-center bg-white/5">
-              <p className="font-sans text-sm text-white font-medium truncate">
-                {item.result.category}
-              </p>
-              <p className="font-mono text-xs text-neutral-400 mt-1">
-                {new Date(item.timestamp).toLocaleTimeString('es-ES', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}
-              </p>
-              <div className="flex items-center gap-1 mt-2">
-                <div className="h-1 flex-1 bg-white/10 rounded-full overflow-hidden">
-                  <div 
-                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full"
-                    style={{ width: `${item.result.confidence}%` }}
-                  />
-                </div>
-                <span className="font-mono text-xs text-emerald-400 ml-1">
-                  {item.result.confidence.toFixed(0)}%
+            {/* Info */}
+            <div className={cn(
+              'flex flex-col justify-between',
+              vertical ? 'flex-1 p-3 bg-[#1a1a1a]' : 'absolute bottom-0 left-0 right-0 p-2'
+            )}>
+              <div className="flex items-center gap-2">
+                <span className={cn(
+                  'w-1.5 h-1.5 rounded-full',
+                  isGood ? 'bg-emerald-400' : 'bg-red-400'
+                )} />
+                <span className={cn(
+                  'text-xs font-medium truncate',
+                  isGood ? 'text-emerald-400' : 'text-red-400'
+                )}>
+                  {isGood ? 'Buena' : 'Mala'}
                 </span>
               </div>
-            </div>
-          )}
-
-          {/* Quality badge */}
-          <div
-            className={cn(
-              'absolute top-2 right-2 px-2 py-1 rounded-md',
-              'text-[10px] font-mono font-bold backdrop-blur-sm',
-              item.result.category === 'Buena calidad'
-                ? 'bg-emerald-500/80 text-white'
-                : 'bg-red-500/80 text-white'
-            )}
-          >
-            {item.result.category === 'Buena calidad' ? 'OK' : 'BAD'}
-          </div>
-
-          {/* Timestamp - only in horizontal mode */}
-          {!vertical && (
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2">
-              <p className="text-[10px] font-mono text-white/80 truncate">
+              
+              {vertical && (
+                <div className="mt-1.5 flex items-center gap-2">
+                  <div className="flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-emerald-500 rounded-full"
+                      style={{ width: `${item.result.confidence}%` }}
+                    />
+                  </div>
+                  <span className="text-[10px] font-mono text-white/50">
+                    {item.result.confidence.toFixed(0)}%
+                  </span>
+                </div>
+              )}
+              
+              <p className="text-[10px] font-mono text-white/40 mt-1">
                 {new Date(item.timestamp).toLocaleTimeString('es-ES', {
                   hour: '2-digit',
                   minute: '2-digit',
                 })}
               </p>
             </div>
-          )}
 
-          {/* Hover overlay */}
-          <div className="absolute inset-0 bg-emerald-500/0 group-hover:bg-emerald-500/10 transition-colors pointer-events-none" />
-        </button>
-      ))}
+            {/* Hover effect */}
+            <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors pointer-events-none" />
+          </button>
+        )
+      })}
     </div>
   )
 }

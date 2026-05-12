@@ -6,7 +6,6 @@ import { UploadZone } from '@/components/upload-zone'
 import { ResultCard } from '@/components/result-card'
 import { DetailsPanel } from '@/components/details-panel'
 import { HistoryStrip } from '@/components/history-strip'
-import { LemonSlice, LemonIcon } from '@/components/lemon-slice'
 import { analyzeImage, generateId } from '@/lib/analysis'
 import type { AnalysisResult, HistoryItem } from '@/lib/analysis'
 
@@ -16,7 +15,6 @@ export default function LimonScanPage() {
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [history, setHistory] = useState<HistoryItem[]>([])
   const [selectedHistoryId, setSelectedHistoryId] = useState<string>()
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const handleImageUpload = useCallback(async (file: File, url: string) => {
     setPreviewUrl(url)
@@ -45,7 +43,6 @@ export default function LimonScanPage() {
     setPreviewUrl(item.imageUrl)
     setResult(item.result)
     setSelectedHistoryId(item.id)
-    setIsMobileMenuOpen(false)
   }, [])
 
   const handleReset = useCallback(() => {
@@ -55,157 +52,135 @@ export default function LimonScanPage() {
   }, [])
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-background">
-      {/* Mobile Header - Netflix Style */}
-      <header className="lg:hidden bg-gradient-to-b from-black/90 to-transparent fixed top-0 left-0 right-0 z-50 p-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <LemonIcon size={36} />
-          <div>
-            <h1 className="font-sans text-xl font-bold text-white tracking-tight">
-              LimonScan
-            </h1>
-            <p className="font-mono text-[10px] text-emerald-400">
-              AI Classification
-            </p>
-          </div>
-        </div>
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-sm"
-          aria-label="Menu"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            className="text-white"
-          >
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
-      </header>
-
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="lg:hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-40"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-      )}
-
-      {/* Sidebar - Netflix Style */}
-      <div
-        className={`
-          fixed lg:relative inset-y-0 left-0 z-50
-          w-72 lg:w-72
-          transform transition-transform duration-300 lg:transform-none
-          ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-        `}
-      >
-        <Sidebar
-          history={history}
-          onSelectHistory={handleSelectHistory}
-          selectedId={selectedHistoryId}
-          className="h-full"
-        />
-      </div>
+    <div className="min-h-screen flex bg-[#0a0a0a]">
+      {/* Sidebar - Icon only */}
+      <Sidebar
+        history={history}
+        onSelectHistory={handleSelectHistory}
+        selectedId={selectedHistoryId}
+        className="hidden lg:flex"
+      />
 
       {/* Main Content */}
-      <main className="flex-1 relative overflow-hidden pt-20 lg:pt-0">
+      <main className="flex-1 relative overflow-y-auto">
         {/* Background gradient effects */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-teal-500/5 rounded-full blur-3xl" />
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute top-[-200px] right-[-100px] w-[600px] h-[600px] bg-emerald-500/8 rounded-full blur-[120px]" />
+          <div className="absolute bottom-[-100px] left-[-100px] w-[400px] h-[400px] bg-teal-500/5 rounded-full blur-[100px]" />
         </div>
 
-        {/* Decorative elements */}
-        <div className="absolute top-20 right-20 opacity-5 pointer-events-none hidden lg:block">
-          <LemonSlice size={200} />
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10 p-6 lg:p-12 max-w-2xl mx-auto">
+        {/* Content Container */}
+        <div className="relative z-10 min-h-screen flex flex-col">
           {/* Header */}
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono text-xs text-emerald-400">AI Powered</span>
+          <header className="p-6 lg:p-10">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="lg:hidden w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-white">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">
+                    LimonScan
+                  </h1>
+                  <p className="text-sm text-white/40 font-mono">
+                    Clasificacion con IA
+                  </p>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-xs font-mono text-emerald-400">AI Ready</span>
+                </div>
+              </div>
             </div>
-            <h2 className="font-sans text-4xl lg:text-5xl text-white font-bold mb-3 tracking-tight text-balance">
-              Analiza tu limon
-            </h2>
-            <p className="font-mono text-sm text-neutral-400">
-              Sube una imagen para conocer su nivel de madurez
-            </p>
+          </header>
+
+          {/* Main Area */}
+          <div className="flex-1 px-6 lg:px-10 pb-10">
+            {/* Title Section */}
+            <div className="mb-10 max-w-2xl">
+              <h2 className="text-4xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+                Analiza la calidad
+                <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
+                  de tus limones
+                </span>
+              </h2>
+              <p className="text-lg text-white/50">
+                Sube una imagen y obtendras un analisis instantaneo con IA
+              </p>
+            </div>
+
+            {/* Upload Zone */}
+            <div className="mb-10">
+              <UploadZone
+                onImageUpload={handleImageUpload}
+                isAnalyzing={isAnalyzing}
+                previewUrl={previewUrl}
+              />
+            </div>
+
+            {/* Analyzing State */}
+            {isAnalyzing && (
+              <div className="flex items-center gap-4 p-6 rounded-2xl bg-white/5 border border-white/10 max-w-md animate-pulse">
+                <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-emerald-400 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-white font-medium">Analizando imagen...</p>
+                  <p className="text-sm text-white/40 font-mono">Procesando con inteligencia artificial</p>
+                </div>
+              </div>
+            )}
+
+            {/* Results */}
+            {result && !isAnalyzing && (
+              <div className="space-y-8 animate-slide-up">
+                {/* Results Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <ResultCard result={result} imageUrl={previewUrl} />
+                  <DetailsPanel result={result} />
+                </div>
+
+                {/* Reset Button */}
+                <div>
+                  <button
+                    onClick={handleReset}
+                    className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all hover:border-emerald-500/30"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                      <path d="M21 3v5h-5" />
+                      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                      <path d="M8 16H3v5" />
+                    </svg>
+                    <span>Analizar otra imagen</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Upload Zone */}
-          <UploadZone
-            onImageUpload={handleImageUpload}
-            isAnalyzing={isAnalyzing}
-            previewUrl={previewUrl}
-          />
-
-          {/* Analyzing indicator */}
-          {isAnalyzing && (
-            <div className="mt-8 flex items-center justify-center gap-4">
-              <div className="relative">
-                <LemonSlice size={40} animate />
-                <div className="absolute inset-0 bg-emerald-400/20 rounded-full blur-xl animate-pulse" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-sans text-sm text-white font-medium">
-                  Analizando imagen...
-                </span>
-                <span className="font-mono text-xs text-neutral-500">
-                  Procesando con IA
-                </span>
-              </div>
-            </div>
-          )}
-
-          {/* Results */}
-          {result && !isAnalyzing && (
-            <div className="mt-10 space-y-6">
-              <ResultCard result={result} />
-              <DetailsPanel result={result} />
-
-              {/* Reset button */}
-              <div className="text-center pt-4">
-                <button
-                  onClick={handleReset}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-sans text-sm text-white transition-all hover:scale-105"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-                    <path d="M21 3v5h-5" />
-                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-                    <path d="M8 16H3v5" />
-                  </svg>
-                  Analizar otro limon
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Mobile History Strip */}
+          {/* History Strip */}
           {history.length > 0 && (
-            <div className="lg:hidden mt-10">
-              <h3 className="font-sans text-lg text-white font-semibold mb-4 flex items-center gap-2">
-                <span className="w-1 h-5 bg-emerald-500 rounded-full" />
-                Historial reciente
-              </h3>
+            <div className="border-t border-white/5 p-6 lg:px-10 bg-black/40 backdrop-blur-xl">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-1 h-5 rounded-full bg-emerald-500" />
+                <h3 className="text-sm font-semibold text-white/70 uppercase tracking-wider">
+                  Historial reciente
+                </h3>
+              </div>
               <HistoryStrip
                 items={history}
                 onSelect={handleSelectHistory}
                 selectedId={selectedHistoryId}
-                className="bg-neutral-900/50 rounded-xl border border-white/5 -mx-2 px-2"
               />
             </div>
           )}
