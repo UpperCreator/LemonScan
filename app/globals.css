@@ -4,55 +4,60 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* LimonScan Color Palette */
-  --forest-green: #1a3a2a;
-  --lemon-yellow: #f5e642;
-  --warm-cream: #faf6e9;
-  --terracotta: #c4622d;
+  /* Netflix-style LimonScan Color Palette - Greens & White */
+  --emerald: #10b981;
+  --emerald-light: #34d399;
+  --emerald-dark: #059669;
+  --lime: #84cc16;
+  --teal: #14b8a6;
+  --dark-bg: #0a0a0a;
+  --dark-surface: #141414;
+  --dark-card: #1a1a1a;
+  --dark-elevated: #262626;
   
   /* Semantic tokens */
-  --background: #faf6e9;
-  --foreground: #1a3a2a;
-  --card: #ffffff;
-  --card-foreground: #1a3a2a;
-  --popover: #ffffff;
-  --popover-foreground: #1a3a2a;
-  --primary: #1a3a2a;
-  --primary-foreground: #faf6e9;
-  --secondary: #f5e642;
-  --secondary-foreground: #1a3a2a;
-  --muted: #f0ead8;
-  --muted-foreground: #4a5d52;
-  --accent: #c4622d;
-  --accent-foreground: #faf6e9;
-  --destructive: #c4622d;
-  --destructive-foreground: #faf6e9;
-  --border: #d4cdb8;
-  --input: #e8e2d0;
-  --ring: #1a3a2a;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #141414;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  --primary: #10b981;
+  --primary-foreground: #ffffff;
+  --secondary: #262626;
+  --secondary-foreground: #ffffff;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #34d399;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #262626;
+  --input: #1a1a1a;
+  --ring: #10b981;
   
-  /* Chart colors for ripeness */
-  --chart-1: #1a3a2a;
-  --chart-2: #6b8c42;
-  --chart-3: #d4a84b;
-  --chart-4: #f5e642;
-  --chart-5: #c4622d;
+  /* Chart colors for ripeness - green variants */
+  --chart-1: #059669;
+  --chart-2: #10b981;
+  --chart-3: #34d399;
+  --chart-4: #6ee7b7;
+  --chart-5: #a7f3d0;
   
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   
-  /* Sidebar */
-  --sidebar: #1a3a2a;
-  --sidebar-foreground: #faf6e9;
-  --sidebar-primary: #f5e642;
-  --sidebar-primary-foreground: #1a3a2a;
-  --sidebar-accent: #2a4a3a;
-  --sidebar-accent-foreground: #faf6e9;
-  --sidebar-border: #2a4a3a;
-  --sidebar-ring: #f5e642;
+  /* Sidebar - Netflix style */
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #10b981;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #141414;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #262626;
+  --sidebar-ring: #10b981;
 }
 
 @theme inline {
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', 'Helvetica Neue', system-ui, sans-serif;
   --font-mono: 'DM Mono', 'Courier New', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -91,11 +96,12 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   
-  /* Custom colors */
-  --color-forest: #1a3a2a;
-  --color-lemon: #f5e642;
-  --color-cream: #faf6e9;
-  --color-terracotta: #c4622d;
+  /* Netflix-style green palette */
+  --color-emerald: #10b981;
+  --color-emerald-light: #34d399;
+  --color-emerald-dark: #059669;
+  --color-lime: #84cc16;
+  --color-teal: #14b8a6;
 }
 
 @layer base {
@@ -107,19 +113,44 @@
   }
 }
 
-/* Noise texture overlay */
-.noise-texture {
+/* Netflix-style gradient overlay */
+.netflix-gradient {
   position: relative;
 }
 
-.noise-texture::before {
+.netflix-gradient::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.03;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.8) 0%,
+    rgba(10, 10, 10, 0.4) 30%,
+    rgba(10, 10, 10, 0.4) 70%,
+    rgba(10, 10, 10, 0.8) 100%
+  );
   pointer-events: none;
   z-index: 1;
+}
+
+/* Glow effects */
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3), 0 0 40px rgba(16, 185, 129, 0.1);
+}
+
+.glow-emerald-sm {
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+/* Netflix card hover effect */
+.netflix-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.netflix-card:hover {
+  transform: scale(1.05);
+  z-index: 10;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(16, 185, 129, 0.2);
 }
 
 /* Custom animations */
